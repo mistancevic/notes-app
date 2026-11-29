@@ -18,3 +18,5 @@
 - empty notes are never saved or listed
 - Enter in the title field moves the cursor to the body
 - the open note always stays in the list, even when it doesn't match the search
+
+To commit and push, use the /ship-it command in .claude/commands/ship-it.md.
