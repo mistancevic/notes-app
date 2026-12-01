@@ -1,31 +1,68 @@
+/* Fonts are self-hosted in /fonts (SIL Open Font License, see fonts/OFL-*.txt) */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("fonts/bricolage-grotesque-latin-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("fonts/bricolage-grotesque-latin-800.woff2") format("woff2");
+  font-weight: 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  src: url("fonts/atkinson-hyperlegible-latin-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  src: url("fonts/atkinson-hyperlegible-latin-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Ink-on-paper notebook. The one loud thing is the highlighter on the open note. */
 :root {
-  --bg: #f6f6f4;
-  --surface: #ffffff;
-  --text: #1d1d1f;
-  --muted: #6b6b70;
-  --border: #dcdcd8;
-  --accent: #2f6fdb;
-  --accent-text: #ffffff;
-  --danger: #c0392b;
-  --selected: #e6eefc;
-  --warn-bg: #fff4d6;
-  --warn-text: #6a4b00;
+  --paper: #eef1f4;        /* sidebar + header */
+  --sheet: #fafbfc;        /* the page you write on */
+  --ink: #1b2a4a;
+  --ink-faded: #5e6b82;
+  --rule: #d5dbe3;         /* ruled lines between notes */
+  --dot: #c3cbd6;          /* dot grid in the editor */
+  --margin: #e2a5a5;       /* red margin line */
+  --highlighter: #f5e14b;
+  --highlighter-ink: #1b2a4a;
+  --danger: #b23a3a;
+  --warn-bg: #fff4c2;
+  --warn-text: #5a4300;
+
+  --font-display: "Bricolage Grotesque", system-ui, sans-serif;
+  --font-text: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --line: 1.5rem;          /* body line height = dot grid spacing */
   color-scheme: light dark;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #161618;
-    --surface: #1f1f22;
-    --text: #ececef;
-    --muted: #9a9aa2;
-    --border: #34343a;
-    --accent: #5b8ff0;
-    --accent-text: #0b0b0c;
-    --danger: #e3675a;
-    --selected: #26324a;
-    --warn-bg: #3a2f10;
-    --warn-text: #f3d98b;
+    --paper: #131a29;
+    --sheet: #182033;
+    --ink: #dce3f0;
+    --ink-faded: #8e9ab2;
+    --rule: #28324a;
+    --dot: #2f3a54;
+    --margin: #5c3445;
+    --highlighter: #d9c64a;
+    --highlighter-ink: #141b2b;
+    --danger: #e58585;
+    --warn-bg: #3a3212;
+    --warn-text: #f1dc8f;
   }
 }
 
@@ -37,9 +74,9 @@ body {
   margin: 0;
   display: flex;
   flex-direction: column;
-  background: var(--bg);
-  color: var(--text);
-  font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  font: 1rem/1.5 var(--font-text);
 }
 
 .visually-hidden {
@@ -51,41 +88,49 @@ body {
   white-space: nowrap;
 }
 
-/* Header */
+:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+/* Header: the name on the notebook cover */
 .app-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  padding: 0.75rem 1rem;
-  background: var(--surface);
-  border-bottom: 1px solid var(--border);
+  padding: 0.9rem 1.25rem;
+  background: var(--paper);
+  border-bottom: 2px solid var(--ink);
 }
-.app-header h1 { margin: 0; font-size: 1.25rem; }
+.app-header h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.875rem;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
 
 /* Buttons */
 .btn {
-  font: inherit;
-  padding: 0.45rem 0.9rem;
-  border-radius: 6px;
-  border: 1px solid var(--border);
-  background: var(--surface);
-  color: var(--text);
+  font: 700 0.9375rem/1.2 var(--font-text);
+  padding: 0.55rem 1rem;
+  border-radius: 3px;
+  border: 2px solid var(--ink);
+  background: transparent;
+  color: var(--ink);
   cursor: pointer;
 }
-.btn-primary { background: var(--accent); border-color: var(--accent); color: var(--accent-text); }
-.btn-danger { color: var(--danger); }
-.btn:hover { filter: brightness(0.95); }
-
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.btn-primary { background: var(--ink); color: var(--sheet); }
+.btn-primary:hover { background: transparent; color: var(--ink); }
+.btn-danger { border-color: transparent; color: var(--danger); }
+.btn-danger:hover { border-color: var(--danger); }
 
 /* Banner */
 .banner {
   margin: 0;
-  padding: 0.6rem 1rem;
+  padding: 0.6rem 1.25rem;
   background: var(--warn-bg);
   color: var(--warn-text);
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid var(--rule);
 }
 
 /* Layout */
@@ -93,41 +138,45 @@ body {
   flex: 1;
   min-height: 0;
   display: grid;
-  grid-template-columns: minmax(200px, 300px) 1fr;
+  grid-template-columns: minmax(220px, 320px) 1fr;
 }
 
 .sidebar {
   overflow-y: auto;
-  background: var(--surface);
-  border-right: 1px solid var(--border);
+  background: var(--paper);
+  border-right: 1px solid var(--rule);
 }
 
-/* Search box stays at the top while the list scrolls */
+/* Search: a line you write on; stays at the top while the list scrolls */
 .search {
   position: sticky;
   top: 0;
   z-index: 1;
-  padding: 0.6rem 0.75rem;
-  background: var(--surface);
-  border-bottom: 1px solid var(--border);
+  padding: 0.75rem 1.25rem 0.5rem;
+  background: var(--paper);
 }
 .search-input {
   width: 100%;
   font: inherit;
-  color: var(--text);
-  background: var(--bg);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 0.45rem 0.7rem;
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid var(--ink-faded);
+  border-radius: 0;
+  padding: 0.35rem 0;
 }
+.search-input::placeholder { color: var(--ink-faded); }
+.search-input:focus { border-bottom-color: var(--ink); outline: none; }
+.search-input:focus-visible { outline: none; }
 
+/* Note list: ruled lines, no boxes */
 .note-list { list-style: none; margin: 0; padding: 0; }
-.note-list li { border-bottom: 1px solid var(--border); }
+.note-list li { border-bottom: 1px solid var(--rule); }
 
 .note-item {
   display: block;
   width: 100%;
-  padding: 0.65rem 1rem;
+  padding: 0.75rem 1.25rem;
   border: 0;
   background: transparent;
   color: inherit;
@@ -135,30 +184,68 @@ body {
   text-align: left;
   cursor: pointer;
 }
-.note-item:hover { background: var(--bg); }
-.note-item[aria-current="true"] { background: var(--selected); }
+.note-item:hover { background: var(--sheet); }
+.note-item:focus-visible { outline-offset: -2px; }
 
 .note-item-title,
 .note-item-preview {
-  display: block;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.note-item-title { font-weight: 600; }
-.note-item-preview { font-size: 0.875rem; color: var(--muted); }
+.note-item-title {
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: top;
+  padding: 0 0.3em;
+  margin-left: -0.3em;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.0625rem;
+}
+.note-item-preview {
+  display: block;
+  font-size: 0.875rem;
+  color: var(--ink-faded);
+}
 
-.empty { color: var(--muted); padding: 1rem; margin: 0; }
+/* The open note: a slightly uneven highlighter stroke behind its title */
+.note-item[aria-current="true"] .note-item-title {
+  color: var(--highlighter-ink);
+  background-image: linear-gradient(
+    101deg,
+    transparent 0.15em,
+    var(--highlighter) 0.4em,
+    var(--highlighter) calc(100% - 0.45em),
+    transparent calc(100% - 0.1em)
+  );
+  background-repeat: no-repeat;
+  background-position: 0 60%;
+  background-size: 100% 78%;
+  animation: highlight 260ms ease-out;
+}
+@keyframes highlight {
+  from { background-size: 0% 78%; }
+}
 
-/* Editor */
-.editor-pane { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.empty { color: var(--ink-faded); padding: 1rem 1.25rem; margin: 0; }
+
+/* Editor: a sheet of dotted notebook paper with a red margin line */
+.editor-pane {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: var(--sheet);
+}
+.editor-pane > .empty { padding: 2rem 1.5rem; font-size: 1.0625rem; }
 
 .editor {
   flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
-  padding: 1rem;
+  gap: 0.5rem;
+  padding: 1.25rem 1.5rem 1rem;
   min-height: 0;
 }
 .editor[hidden] { display: none; }
@@ -166,21 +253,57 @@ body {
 .note-title,
 .note-body {
   width: 100%;
-  font: inherit;
-  color: var(--text);
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 6px;
-  padding: 0.6rem 0.75rem;
+  color: var(--ink);
+  background-color: transparent;
+  border: 0;
+  border-radius: 0;
 }
-.note-title { font-size: 1.25rem; font-weight: 600; }
-.note-body { flex: 1; min-height: 12rem; resize: vertical; }
+.note-title {
+  padding: 0.25rem 0;
+  font: 800 2rem/1.15 var(--font-display);
+  letter-spacing: -0.015em;
+}
+.note-title::placeholder,
+.note-body::placeholder { color: var(--ink-faded); opacity: 0.7; }
 
-.editor-actions { display: flex; align-items: center; justify-content: flex-end; gap: 0.75rem; }
-.status { font-size: 0.875rem; color: var(--muted); white-space: nowrap; }
+.note-body {
+  flex: 1;
+  min-height: 12rem;
+  resize: vertical;
+  max-width: 72ch;
+  padding: 0.75rem 0.5rem 0.75rem 2.5rem;
+  font: 1.0625rem/var(--line) var(--font-text);
+  background-image:
+    linear-gradient(to right, transparent 1.5rem, var(--margin) 1.5rem, var(--margin) calc(1.5rem + 1.5px), transparent calc(1.5rem + 1.5px)),
+    radial-gradient(circle, var(--dot) 1px, transparent 1.5px);
+  background-size: 100% 100%, var(--line) var(--line);
+  background-position: 0 0, 0.25rem 0.1rem;
+  background-attachment: local;
+}
+.note-body:focus-visible { outline-offset: 4px; }
+
+.editor-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  max-width: 72ch;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--rule);
+}
+.status { font-size: 0.875rem; color: var(--ink-faded); white-space: nowrap; }
 
 /* Phones: stack list above editor */
 @media (max-width: 640px) {
+  .app-header { padding: 0.75rem 1rem; }
+  .app-header h1 { font-size: 1.5rem; }
   .layout { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
-  .sidebar { max-height: 35vh; border-right: 0; border-bottom: 1px solid var(--border); }
+  .sidebar { max-height: 35vh; border-right: 0; border-bottom: 1px solid var(--rule); }
+  .search, .note-item, .empty { padding-left: 1rem; padding-right: 1rem; }
+  .editor { padding: 1rem; }
+  .note-title { font-size: 1.625rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .note-item[aria-current="true"] .note-item-title { animation: none; }
 }
